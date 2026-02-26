@@ -1,0 +1,17 @@
+services:
+  server:
+    build:
+      context: .
+    user: root
+    ports:
+      - 8888:8888
+    volumes:
+      - .:/app
+
+    develop:
+      watch:
+        - path: ./requirements.txt
+          action: rebuild
+        - path: .
+          target: /app
+          action: sync
